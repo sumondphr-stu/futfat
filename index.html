@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutFat.com | E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-page">
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h1>FutFat.com</h1>
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li class="dropdown-parent">
+                    <a href="#gadget-sec">Gadgets <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="gadgets.html?sub=watch">Smart Watch</a></li>
+                        <li><a href="gadgets.html?sub=headphone">Headphones</a></li>
+                        <li><a href="gadgets.html?sub=gaming">Gaming Pad</a></li>
+                        <li><a href="gadgets.html?sub=mouse">Mouse</a></li>
+                        <li><a href="gadgets.html?sub=keyboard">Keyboard</a></li>
+                        <li><a href="gadgets.html?sub=powerbank">Power Bank</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown-parent">
+                    <a href="#electronics-sec">Electronics <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="electronics.html">Laptops</a></li>
+                        <li><a href="electronics.html">Cameras</a></li>
+                        <li><a href="electronics.html">Monitors</a></li>
+                        <li><a href="electronics.html?sub=speaker">Speakers</a></li>
+                        <li><a href="electronics.html?sub=printer">Printers</a></li>
+                        <li><a href="electronics.html?sub=router">Routers</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown-parent">
+                    <a href="#fashion-sec">Fashion <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="fashion.html">Men's Wear</a></li>
+                        <li><a href="fashion.html">Women's Wear</a></li>
+                        <li><a href="fashion.html">Shoes</a></li>
+                        <li><a href="fashion.html?sub=sunglass">Sunglasses</a></li>
+                        <li><a href="fashion.html?sub=bag">Travel Bag</a></li>
+                        <li><a href="fashion.html?sub=analog">Watches</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown-parent">
+                    <a href="#fashion-sec">Lifestyle <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="fashion.html">Home Decor</a></li>
+                        <li><a href="fashion.html">Travel Bag</a></li>
+                        <li><a href="fashion.html">Sunglasses</a></li>
+                        <li><a href="electronics.html?sub=lighting">Lighting</a></li>
+                        <li><a href="fashion.html?sub=kitchen">Kitchen</a></li>
+                        <li><a href="fashion.html?sub=storage">Storage</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown-parent">
+                    <a href="#cosmetics-sec">Cosmetics <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="cosmetics.html?sub=kids">Kids Items</a></li>
+                        <li><a href="cosmetics.html?sub=facewash">Face Wash</a></li>
+                        <li><a href="cosmetics.html?sub=shampoo">Shampoo</a></li>
+                        <li><a href="cosmetics.html?sub=makeup">Makeup Kit</a></li>
+                        <li><a href="cosmetics.html?sub=lipstick">Lipsticks</a></li>
+                        <li><a href="cosmetics.html?sub=perfume">Perfumes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown-parent">
+                    <a href="#health-sec">Health <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="health.html">BP Monitor</a></li>
+                        <li><a href="health.html">Oximeter</a></li>
+                        <li><a href="health.html">First Aid</a></li>
+                        <li><a href="health.html?sub=nebulizer">Nebulizer</a></li>
+                        <li><a href="health.html?sub=supplement">Supplements</a></li>
+                        <li><a href="health.html?sub=mask">Masks</a></li>
+                    </ul>
+                </li>
+
+                <li id="nav-mini-search" class="nav-search-item">
+                    <div class="nav-mini-search-box">
+                        <input type="text" id="nav-search-input" placeholder="Search...">
+                        <button type="button" onclick="executeSearch('nav')"><i class="fas fa-search"></i></button>
+                    </div>
+                </li>
+
+                <li class="nav-utility" onclick="toggleCart()">
+                    <a href="javascript:void(0)">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+                <li onclick="toggleLoginModal()"><a href="javascript:void(0)">LOGIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items-body">
+            <!-- Items will be injected here by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-price">Total: <span id="cart-total">0</span> BDT</div>
+            <button class="checkout-btn" onclick="showCheckoutForm()">Confirm Order</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Form Modal -->
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Order</h3>
+                <button onclick="closeCheckoutForm()" class="close-modal">&times;</button>
+            </div>
+            <form id="order-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label for="cust-name">Full Name</label>
+                    <input type="text" id="cust-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="cust-mobile">Mobile Number</label>
+                    <input type="tel" id="cust-mobile" placeholder="01XXXXXXXXX" maxlength="11" required>
+                </div>
+                <div class="form-group">
+                    <label for="cust-address">Full Address</label>
+                    <textarea id="cust-address" placeholder="House No., Road, Area" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cust-ps">Police Station</label>
+                        <input type="text" id="cust-ps" placeholder="Enter PS" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cust-district">District</label>
+                        <select id="cust-district" required onchange="calculateShipping()">
+                            <option value="">Select District</option>
+                            <option value="Bagerhat">Bagerhat</option>
+                            <option value="Bandarban">Bandarban</option>
+                            <option value="Barguna">Barguna</option>
+                            <option value="Barishal">Barishal</option>
+                            <option value="Bhola">Bhola</option>
+                            <option value="Bogura">Bogura</option>
+                            <option value="Brahmanbaria">Brahmanbaria</option>
+                            <option value="Chandpur">Chandpur</option>
+                            <option value="Chapai Nawabganj">Chapai Nawabganj</option>
+                            <option value="Chattogram">Chattogram</option>
+                            <option value="Chuadanga">Chuadanga</option>
+                            <option value="Cox's Bazar">Cox's Bazar</option>
+                            <option value="Cumilla">Cumilla</option>
+                            <option value="Dhaka">Dhaka</option>
+                            <option value="Dinajpur">Dinajpur</option>
+                            <option value="Faridpur">Faridpur</option>
+                            <option value="Feni">Feni</option>
+                            <option value="Gaibandha">Gaibandha</option>
+                            <option value="Gazipur">Gazipur</option>
+                            <option value="Gopalganj">Gopalganj</option>
+                            <option value="Habiganj">Habiganj</option>
+                            <option value="Jamalpur">Jamalpur</option>
+                            <option value="Jashore">Jashore</option>
+                            <option value="Jhalokati">Jhalokati</option>
+                            <option value="Jhenaidah">Jhenaidah</option>
+                            <option value="Joypurhat">Joypurhat</option>
+                            <option value="Khagrachhari">Khagrachhari</option>
+                            <option value="Khulna">Khulna</option>
+                            <option value="Kishoreganj">Kishoreganj</option>
+                            <option value="Kurigram">Kurigram</option>
+                            <option value="Kushtia">Kushtia</option>
+                            <option value="Lakshmipur">Lakshmipur</option>
+                            <option value="Lalmonirhat">Lalmonirhat</option>
+                            <option value="Madaripur">Madaripur</option>
+                            <option value="Magura">Magura</option>
+                            <option value="Manikganj">Manikganj</option>
+                            <option value="Meherpur">Meherpur</option>
+                            <option value="Moulvibazar">Moulvibazar</option>
+                            <option value="Munshiganj">Munshiganj</option>
+                            <option value="Mymensingh">Mymensingh</option>
+                            <option value="Naogaon">Naogaon</option>
+                            <option value="Narail">Narail</option>
+                            <option value="Narayanganj">Narayanganj</option>
+                            <option value="Narsingdi">Narsingdi</option>
+                            <option value="Natore">Natore</option>
+                            <option value="Netrokona">Netrokona</option>
+                            <option value="Nilphamari">Nilphamari</option>
+                            <option value="Noakhali">Noakhali</option>
+                            <option value="Pabna">Pabna</option>
+                            <option value="Panchagarh">Panchagarh</option>
+                            <option value="Patuakhali">Patuakhali</option>
+                            <option value="Pirojpur">Pirojpur</option>
+                            <option value="Rajbari">Rajbari</option>
+                            <option value="Rajshahi">Rajshahi</option>
+                            <option value="Rangamati">Rangamati</option>
+                            <option value="Rangpur">Rangpur</option>
+                            <option value="Satkhira">Satkhira</option>
+                            <option value="Shariatpur">Shariatpur</option>
+                            <option value="Sherpur">Sherpur</option>
+                            <option value="Sirajganj">Sirajganj</option>
+                            <option value="Sunamganj">Sunamganj</option>
+                            <option value="Sylhet">Sylhet</option>
+                            <option value="Tangail">Tangail</option>
+                            <option value="Thakurgaon">Thakurgaon</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cust-division">Division</label>
+                    <select id="cust-division" required>
+                        <option value="">Select Division</option>
+                        <option value="Barishal">Barishal</option>
+                        <option value="Chattogram">Chattogram</option>
+                        <option value="Dhaka">Dhaka</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Mymensingh">Mymensingh</option>
+                        <option value="Rajshahi">Rajshahi</option>
+                        <option value="Rangpur">Rangpur</option>
+                        <option value="Sylhet">Sylhet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="cust-message" placeholder="Any special instructions or message?" rows="3"></textarea>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-item">
+                        <span>Subtotal:</span>
+                        <span><span id="checkout-subtotal">0</span> BDT</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping Charge:</span>
+                        <span><span id="checkout-shipping">0</span> BDT</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span><span id="checkout-final-total">0</span> BDT</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-order-btn">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="service-modal" class="checkout-modal">
+        <div class="modal-content" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>Our Services & Categories</h3>
+                <button onclick="toggleServiceModal()" class="close-modal">&times;</button>
+            </div>
+            <div style="text-align: left; line-height: 1.6;">
+                <h4 style="color: #2c3e50; margin-top: 10px;">1. Electric & Electronics</h4>
+                <p><strong>Lighting:</strong> LED Bulbs, Tube Lights, Decorative & Panel Lights.</p>
+                <p><strong>Switches & Sockets:</strong> Smart Switches, Wall Sockets, Multi-plugs.</p>
+                <p><strong>Fans & Cooling:</strong> Ceiling Fans, Rechargeable Fans, Exhaust Fans.</p>
+                <p><strong>Wires & Cables:</strong> Domestic Cables, Circuit Breakers (MCB).</p>
+
+                <h4 style="color: #2c3e50; margin-top: 20px;">2. Mobile Accessories</h4>
+                <p><strong>Power & Charging:</strong> Wall Chargers, USB Cables (Type-C/Lightning), Power Banks.</p>
+                <p><strong>Audio:</strong> Wired Earphones, Wireless Earbuds (TWS), Bluetooth Speakers.</p>
+                <p><strong>Protection:</strong> Mobile Cases, Tempered Glass, Camera Protectors.</p>
+                <p><strong>Smart Gadgets:</strong> Smartwatches, Fitness Bands, Tripods & Gimbals.</p>
+
+                <h4 style="color: #2c3e50; margin-top: 20px;">3. Medical Equipment</h4>
+                <p><strong>Health Monitors:</strong> Blood Pressure Monitors, Glucometers, Digital Thermometers.</p>
+                <p><strong>Respiratory Care:</strong> Nebulizers, Pulse Oximeters, Oxygen Concentrators.</p>
+                <p><strong>Support & Braces:</strong> Knee Support, Back Belts, Orthopedic Pillows.</p>
+                <p><strong>Safety & Disposables:</strong> Face Masks, Surgical Gloves, First Aid Kits.</p>
+
+                <h4 style="color: #2c3e50; margin-top: 20px;">4. Cosmetics & Personal Care</h4>
+                <p><strong>Skincare:</strong> Face Wash, Moisturizers, Sunscreen, Serums.</p>
+                <p><strong>Haircare:</strong> Shampoos, Hair Oils, Serums, Hair Colors.</p>
+                <p><strong>Makeup:</strong> Foundations, Lipsticks, Eye Makeup.</p>
+                <p><strong>Fragrances:</strong> Perfumes, Body Sprays, Deodorants.</p>
+                <p><strong>Men's Grooming:</strong> Trimmers, Shaving Kits, Aftershaves.</p>
+
+                <h4 style="color: #2c3e50; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">Navigation & Special Menus</h4>
+                <p>To improve your shopping experience, we also include:</p>
+                <ul style="margin-left: 20px; list-style-type: disc;">
+                    <li>New Arrivals (Latest products)</li>
+                    <li>Top Deals / Offers (Discounted items)</li>
+                    <li>Best Sellers (Most popular items)</li>
+                    <li>Shop by Brand (Alphabetical or Logo-based list)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="checkout-modal">
+        <div class="modal-content" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>About Our Store</h3>
+                <button onclick="toggleAboutModal()" class="close-modal">&times;</button>
+            </div>
+            <div style="text-align: left; line-height: 1.6;">
+                <p>Welcome to <strong>FutFat.com</strong>, your trusted destination for high-quality electronics, essential medical supplies, and premium lifestyle products. We are committed to bringing genuine global brands directly to your doorstep with a focus on reliability and customer satisfaction.</p>
+                
+                <h4 style="color: #2c3e50; margin-top: 20px;">What We Offer</h4>
+                <p>We specialize in four core areas to cater to your daily and professional needs:</p>
+                <ul style="margin-left: 20px; list-style-type: disc; margin-bottom: 15px;">
+                    <li><strong>Electric & Electronics:</strong> Reliable home solutions and wiring components.</li>
+                    <li><strong>Mobile Accessories:</strong> The latest gadgets and premium tech essentials.</li>
+                    <li><strong>Medical Equipment:</strong> High-precision healthcare devices and safety gear.</li>
+                    <li><strong>Cosmetics:</strong> Authentic skincare and personal care products for everyone.</li>
+                </ul>
+
+                <h4 style="color: #2c3e50; margin-top: 20px;">Why Shop With Us?</h4>
+                <ul style="margin-left: 20px; list-style-type: disc; margin-bottom: 15px;">
+                    <li><strong>100% Authentic:</strong> We source directly from trusted manufacturers to ensure originality.</li>
+                    <li><strong>Expert Selection:</strong> Every product is handpicked for quality and durability.</li>
+                    <li><strong>Fast & Secure Delivery:</strong> We prioritize getting your orders to you safely and on time.</li>
+                    <li><strong>Customer First:</strong> Our dedicated support team is always here to help with your technical or medical product queries.</li>
+                </ul>
+
+                <h4 style="color: #2c3e50; margin-top: 20px;">Our Vision</h4>
+                <p>To become the most reliable e-commerce platform in Bangladesh by providing authentic products that improve the quality of life and keep you connected to the modern world.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="checkout-modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Contact Us</h3>
+                <button onclick="toggleContactModal()" class="close-modal">&times;</button>
+            </div>
+            <div style="text-align: left; line-height: 1.8;">
+                <p style="margin-bottom: 15px;">
+                    <i class="fas fa-map-marker-alt" style="color: #e74c3c; width: 25px;"></i>
+                    <strong>Location:</strong> Chowdhury Tower (Ground Floor), Shop No: 14, 15, 16, Laxmipur, Rajpara, Rajshahi, Bangladesh 6000
+                </p>
+                <p style="margin-bottom: 15px;">
+                    <i class="fas fa-phone-alt" style="color: #3498db; width: 25px;"></i>
+                    <strong>Mobile:</strong> <a href="tel:01823960863" style="text-decoration: none; color: inherit;">01823960863</a>
+                </p>
+                <p style="margin-bottom: 15px;">
+                    <i class="fab fa-whatsapp" style="color: #25d366; width: 25px; font-size: 1.2em;"></i>
+                    <strong>WhatsApp:</strong> <a href="https://wa.me/8801823960863" target="_blank" style="text-decoration: none; color: inherit;">01823960863</a>
+                </p>
+                <p style="margin-bottom: 15px;">
+                    <i class="fab fa-facebook" style="color: #1877f2; width: 25px; font-size: 1.2em;"></i>
+                    <strong>Facebook:</strong> <a href="https://www.facebook.com/MohammadSumon" target="_blank" style="text-decoration: none; color: #3498db; font-weight: bold;">FutFat.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Login</h3>
+                <button onclick="toggleLoginModal()" class="close-modal">&times;</button>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-pass" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-order-btn" style="background: #3498db;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Best Collection of Best Products!</h2>
+            <p>Shop today with our special discounts.</p>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button type="button" id="search-button">Search</button>
+            </div>
+            <button class="buy-now-btn" onclick="scrollToProducts()">Buy Now</button>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <main>
+        <h3 id="gadget-sec">Gadget Collection</h3>
+        <div class="sub-cat-grid">
+            <a href="gadgets.html?sub=watch" class="sub-cat-item"><img src="image/w1.webp"><span>Smart Watch</span></a>
+            <a href="gadgets.html?sub=headphone" class="sub-cat-item"><img src="image/headphone.webp"><span>Headphones</span></a>
+            <a href="gadgets.html?sub=gaming" class="sub-cat-item"><img src="image/w1.webp"><span>Gaming Pad</span></a>
+            <a href="gadgets.html?sub=mouse" class="sub-cat-item"><img src="image/mouse.jpg"><span>Mouse</span></a>
+            <a href="gadgets.html?sub=keyboard" class="sub-cat-item"><img src="image/laptop.jpg"><span>Keyboard</span></a>
+            <a href="gadgets.html?sub=powerbank" class="sub-cat-item"><img src="image/camera.jpg"><span>Power Bank</span></a>
+        </div>
+
+        <h3 id="electronics-sec">Electronics</h3>
+        <div class="sub-cat-grid">
+            <a href="electronics.html?sub=laptop" class="sub-cat-item"><img src="image/laptop.jpg"><span>Laptops</span></a>
+            <a href="electronics.html?sub=camera" class="sub-cat-item"><img src="image/camera.jpg"><span>Cameras</span></a>
+            <a href="electronics.html?sub=monitor" class="sub-cat-item"><img src="image/monitor.jpg"><span>Monitors</span></a>
+            <a href="electronics.html?sub=speaker" class="sub-cat-item"><img src="image/headphone.webp"><span>Speakers</span></a>
+            <a href="electronics.html?sub=printer" class="sub-cat-item"><img src="image/laptop.jpg"><span>Printers</span></a>
+            <a href="electronics.html?sub=router" class="sub-cat-item"><img src="image/camera.jpg"><span>Routers</span></a>
+        </div>
+
+        <h3 id="fashion-sec">Fashion & Lifestyle</h3>
+        <div class="sub-cat-grid">
+            <a href="fashion.html?sub=men" class="sub-cat-item"><img src="image/shirt.jpg"><span>Men's Wear</span></a>
+            <a href="fashion.html?sub=women" class="sub-cat-item"><img src="image/shoe.jpg"><span>Women's Wear</span></a>
+            <a href="fashion.html?sub=shoe" class="sub-cat-item"><img src="image/shoe.jpg"><span>Shoes</span></a>
+            <a href="fashion.html?sub=sunglass" class="sub-cat-item"><img src="image/sun glass.jpg"><span>Sunglasses</span></a>
+            <a href="fashion.html?sub=bag" class="sub-cat-item"><img src="image/bag.jpg"><span>Travel Bag</span></a>
+            <a href="fashion.html?sub=analog" class="sub-cat-item"><img src="image/watch.jpg"><span>Watches</span></a>
+        </div>
+
+        <h3 id="cosmetics-sec">Cosmetics Collection</h3>
+        <div class="sub-cat-grid">
+            <a href="cosmetics.html?sub=kids" class="sub-cat-item"><img src="image/lip.jfif"><span>Baby Items</span></a>
+            <a href="cosmetics.html?sub=facewash" class="sub-cat-item"><img src="image/download.jfif"><span>Face Wash</span></a>
+            <a href="cosmetics.html?sub=shampoo" class="sub-cat-item"><img src="image/lux.jfif"><span>Shampoo</span></a>
+            <a href="cosmetics.html?sub=makeup" class="sub-cat-item"><img src="image/founder.jfif"><span>Makeup Kit</span></a>
+            <a href="cosmetics.html?sub=lipstick" class="sub-cat-item"><img src="image/lip.jfif"><span>Lipsticks</span></a>
+            <a href="cosmetics.html?sub=perfume" class="sub-cat-item"><img src="image/lux.jfif"><span>Perfumes</span></a>
+        </div>
+
+        <h3 id="health-sec">Health & Care</h3>
+        <div class="sub-cat-grid">
+            <a href="health.html?sub=bp" class="sub-cat-item"><img src="image/health3.jpg"><span>BP Monitor</span></a>
+            <a href="health.html?sub=oximeter" class="sub-cat-item"><img src="image/health1.jpg"><span>Oximeter</span></a>
+            <a href="health.html?sub=firstaid" class="sub-cat-item"><img src="image/health2.jpg"><span>First Aid</span></a>
+            <a href="health.html?sub=nebulizer" class="sub-cat-item"><img src="image/health1.jpg"><span>Nebulizer</span></a>
+            <a href="health.html?sub=supplement" class="sub-cat-item"><img src="image/health4.jpg"><span>Supplements</span></a>
+            <a href="health.html?sub=mask" class="sub-cat-item"><img src="image/health2.jpg"><span>Masks</span></a>
+        </div>
+
+        <h3 id="home-sec">Home & Living</h3>
+        <div class="sub-cat-grid">
+            <a href="electronics.html" class="sub-cat-item"><img src="image/monitor.jpg"><span>Lighting</span></a>
+            <a href="gadgets.html" class="sub-cat-item"><img src="image/headphone.webp"><span>Fans</span></a>
+            <a href="fashion.html" class="sub-cat-item"><img src="image/laptop.jpg"><span>Home Decor</span></a>
+            <a href="fashion.html" class="sub-cat-item"><img src="image/bag.jpg"><span>Kitchen</span></a>
+            <a href="fashion.html" class="sub-cat-item"><img src="image/shirt.jpg"><span>Bedding</span></a>
+            <a href="fashion.html" class="sub-cat-item"><img src="image/shoe.jpg"><span>Storage</span></a>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-sections">
+            <div class="footer-section">
+                <h4>Address</h4>
+                <p>Chowdhury Tower (Ground Floor), Shop No: 14, 15, 16, Laxmipur, Rajpara, Rajshahi 6000</p>
+                <p> Bangladesh</p>
+            </div>
+            <div class="footer-section">
+                <h4>Porduct Categories</h4>
+                <p>Medical Supplies</p>
+                <p>Cosmetics</p>
+                <p>Electrics Iteam</p>
+                <p>Fashion and Beauty</p>
+                <p>Gadget Collection</p>
+            </div>
+            <div class="footer-section">
+                <h4>Connect Us</h4>
+                <p>
+                    <a href="https://wa.me/8801823960863" target="_blank" rel="noopener noreferrer">
+                        <!-- এখানে WhatsApp আইকন যোগ করতে পারেন, যেমন: <i class="fab fa-whatsapp"></i> -->
+                        WhatsApp: 01823960863
+                    </a>
+                </p>
+                <p>
+                    <a href="https://www.facebook.com/MohammadSumon" target="_blank" rel="noopener noreferrer">
+                        <!-- এখানে Facebook আইকন যোগ করতে পারেন, যেমন: <i class="fab fa-facebook"></i> -->
+                        Facebook: Mohammad Sumon
+                    </a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleServiceModal()">SERVICE</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleAboutModal()">ABOUT</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleContactModal()">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FutFat.com. All rights reserved.</p>
+            <div style="margin-top: 10px;">
+                <a href="admin.html" style="color: rgba(255,255,255,0.1); text-decoration: none; font-size: 10px;">Admin Access</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Messenger Button -->
+    <a href="https://m.me/yourpage" id="messenger-link" class="messenger-float" target="_blank">
+        <i class="fab fa-facebook-messenger"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | FutFat.com</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Double Security Login Overlay -->
+    <div id="admin-login-overlay" class="login-overlay" style="display: flex;">
+        <div class="login-box">
+            <i class="fas fa-user-shield" style="font-size: 3rem; color: #3498db; margin-bottom: 20px;"></i>
+            <h2>FutFat.com Admin Login</h2>
+            <p style="font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">Please sign in with your authorized Gmail and Password.</p>
+            <input type="email" id="admin-email" placeholder="Enter Gmail (e.g. admin@gmail.com)">
+            <input type="password" id="admin-password" placeholder="Enter Password">
+            <button class="login-btn" onclick="processLogin()">Sign In</button>
+            <a href="index.html" style="display: block; margin-top: 15px; font-size: 13px; color: #3498db; text-decoration: none;">Back to Shop</a>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></div>
+        <div class="sidebar-header" style="padding: 40px 20px;">
+            <i class="fas fa-user-shield" style="font-size: 3rem; color: #3498db; margin-bottom: 15px;"></i>
+            <h4>FutFat.com Admin</h4>
+        </div>
+        <ul class="admin-nav-links">
+            <li onclick="switchSection('dashboard')" id="nav-dashboard" class="active"><i class="fas fa-chart-line"></i> Dashboard</li>
+            <li onclick="switchSection('orders')" id="nav-orders"><i class="fas fa-shopping-basket"></i> Orders</li>
+            <li onclick="switchSection('products')" id="nav-products"><i class="fas fa-plus-circle"></i> Add Products</li>
+            <li onclick="switchSection('hero')" id="nav-hero"><i class="fas fa-images"></i> Hero Slider</li>
+            <li onclick="switchSection('sections')" id="nav-sections"><i class="fas fa-list"></i> Manage Sections</li>
+            <li onclick="switchSection('subsections')" id="nav-subsections"><i class="fas fa-sitemap"></i> Sub-Sections</li>
+            <li onclick="switchSection('settings')" id="nav-settings"><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main-content">
+        <div class="admin-header-bar">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button class="hamburger-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h2 id="section-title">Admin Dashboard</h2>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="index.html" class="confirm-btn" style="text-decoration: none; background: #34495e; display: flex; align-items: center; gap: 5px;"><i class="fas fa-eye"></i> View Shop</a>
+                <button class="reject-btn" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="admin-section active">
+            <div class="admin-stats">
+                <div class="stat-card"><h3>Total Orders</h3><h2 id="total-orders-count">0</h2></div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f1c40f, #f39c12);"><h3>Pending</h3><h2 id="pending-orders-count">0</h2></div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #27ae60, #2ecc71);"><h3>Confirmed</h3><h2 id="confirmed-orders-count">0</h2></div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);"><h3>Total Revenue</h3><h2><span id="total-revenue-amount">0</span> BDT</h2></div>
+            </div>
+            <!-- Additional Dashboard Reports can go here -->
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders-section" class="admin-section">
+            <table class="order-table">
+                <thead>
+                    <tr><th>Date</th><th>Customer Info</th><th>Items</th><th>Total</th><th>Action</th></tr>
+                </thead>
+                <tbody id="order-list"></tbody>
+            </table>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products-section" class="admin-section">
+            <div class="settings-card" style="max-width: 100%; margin-bottom: 20px;">
+                <h3>Add New Product</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 15px;">
+                    <input type="text" id="new-prod-name" placeholder="Product Name">
+                    <input type="number" id="new-prod-price" placeholder="Price (BDT)">
+                    <input type="file" id="new-prod-img" accept="image/*" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: white;">
+                    <select id="new-prod-cat" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                    </select>
+                    <select id="new-prod-subcat" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;" placeholder="Sub-Category (Optional)"></select>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; background: white; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="checkbox" id="new-prod-stock" style="width: auto; margin: 0;"> 
+                        Out of Stock
+                    </label>
+                    <button id="prod-save-btn" class="confirm-btn" onclick="addNewProduct()">Add Product</button>
+                    <button id="prod-cancel-btn" class="reject-btn" style="display: none;" onclick="resetProductForm()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="admin-category-tabs" id="admin-inventory-tabs">
+                <button class="admin-tab active" onclick="filterInventory('all', this)">All Products</button>
+            </div>
+
+            <div id="inventory-status-bar" style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <span id="inventory-filter-label" style="font-size: 14px; color: #2c3e50;">Showing <strong>All Products</strong></span>
+                <button class="confirm-btn" onclick="scrollToAddFormWithFilters()" style="margin: 0; background: #3498db;"><i class="fas fa-plus"></i> Add Product to this List</button>
+            </div>
+
+            <table class="order-table">
+                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Sub-Category</th><th>Stock</th><th>Action</th></tr></thead>
+                <tbody id="inventory-list"></tbody>
+            </table>
+        </div>
+
+        <!-- Hero Slider Section -->
+        <div id="hero-section" class="admin-section">
+            <div class="settings-card" style="max-width: 100%;">
+                <h3>Manage Hero Section Slider (Max 10 Images)</h3>
+                <p style="font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">Upload up to 10 images for your homepage slider. Recommended size: 1200x400px.</p>
+                <div id="hero-images-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Manage Sections Section -->
+        <div id="sections-section" class="admin-section">
+            <div class="settings-card" style="max-width: 100%;">
+                <h3>Manage Shop Sections (Categories)</h3>
+                <p style="font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">নতুন মূল সেকশন যোগ করুন (যেমন: Electronics, Fashion)।</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="text" id="new-section-input" placeholder="Section Name (e.g. Toys)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    <button class="confirm-btn" onclick="addCustomSection()">Add Section</button>
+                </div>
+                <table class="order-table">
+                    <thead><tr><th>Section Name</th><th>ID</th><th>Action</th></tr></thead>
+                    <tbody id="admin-sections-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sub-Sections Section -->
+        <div id="subsections-section" class="admin-section">
+            <div class="settings-card" style="max-width: 100%;">
+                <h3>Manage Sub-Sections (Grid Items)</h3>
+                <p style="font-size: 13px; color: #7f8c8d; margin-bottom: 20px;">সেকশনের ভেতরে থাকা সার্কেল আইটেমগুলো যোগ করুন।</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 20px;">
+                    <select id="sub-parent-cat" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;"></select>
+                    <input type="text" id="sub-name-input" placeholder="Sub-Section Name (e.g. T-Shirt)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    <input type="file" id="sub-img-input" accept="image/*" style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; background: white;">
+                    <button class="confirm-btn" onclick="addCustomSubSection()">Add Sub-Section</button>
+                </div>
+                <table class="order-table">
+                    <thead><tr><th>Parent</th><th>Image</th><th>Name</th><th>Visibility</th><th>Action</th></tr></thead>
+                    <tbody id="admin-subsections-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings-section" class="admin-section">
+            <div class="profile-setup-card">
+                <i class="fas fa-lock" style="font-size: 3rem; color: #e74c3c; margin-bottom: 20px;"></i>
+                <h3>Update Admin Password</h3>
+                <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 20px;">Enter a new password below to secure your dashboard access.</p>
+                
+                <input type="password" id="new-pass" placeholder="Enter New Password" style="margin-top: 15px; padding: 12px; width: 100%; border: 1px solid #ddd; border-radius: 5px;">
+                <button class="reject-btn" style="width: 100%; background: #34495e; margin-top: 15px;" onclick="changePassword()">Update Password</button>
+            </div>
+
+            <div class="profile-setup-card" style="margin-top: 30px;">
+                <i class="fab fa-facebook-messenger" style="font-size: 3rem; color: #0084ff; margin-bottom: 20px;"></i>
+                <h3>Messenger Integration</h3>
+                <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 20px;">Enter your Messenger link (e.g., https://m.me/username)</p>
+                <input type="text" id="messenger-url" placeholder="https://m.me/yourusername" style="padding: 12px; width: 100%; border: 1px solid #ddd; border-radius: 5px;">
+                <button class="confirm-btn" style="width: 100%; margin-top: 15px;" onclick="saveMessengerLink()">Save Messenger Link</button>
+            </div>
+
+            <div class="profile-setup-card" style="margin-top: 30px; text-align: left;">
+                <div style="text-align: center;">
+                    <i class="fas fa-eye-slash" style="font-size: 3rem; color: #7f8c8d; margin-bottom: 20px;"></i>
+                    <h3>Category Visibility</h3>
+                    <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 20px;">হোমপেজে কোন কোন ক্যাটাগরি দেখাবে তা এখান থেকে নিয়ন্ত্রণ করুন।</p>
+                </div>
+                
+                <div id="category-visibility-controls" style="background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                    <!-- Toggles will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security Level 2: Action Password
+        const ACTION_PASSWORD = "admin123";
+
+        function verifyAdminAction() {
+            return prompt("Security Check: Enter Admin Permission Code to proceed:") === ACTION_PASSWORD;
+        }
+
+        // Double Security: Email + Password Login Logic
+        function processLogin() {
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            
+            // এখানে আপনার জিমেইল সেট করে দিন
+            const authorizedGmail = "admin@gmail.com"; 
+            const authorizedPass = "admin123";
+
+            if (email === authorizedGmail && password === authorizedPass) {
+                sessionStorage.setItem('adminAuthenticated', 'true');
+                document.getElementById('admin-login-overlay').style.display = 'none';
+                alert("Login successful! Welcome to the dashboard.");
+            } else {
+                alert("Invalid Gmail or Password! Access denied.");
+            }
+        }
+
+        // Check if session already authenticated
+        if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+            document.getElementById('admin-login-overlay').style.display = 'none';
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const mainContent = document.querySelector('.admin-main-content');
+            
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('active');
+            } else {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('expanded');
+            }
+        }
+
+        function switchSection(sectionId) {
+            // Mobile navigation: close sidebar after clicking a link
+            if (window.innerWidth <= 768) {
+                document.getElementById('admin-sidebar').classList.remove('active');
+            }
+
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-links li').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById(sectionId + '-section').classList.add('active');
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            document.getElementById('section-title').innerText = sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+            
+            if (sectionId === 'orders') loadOrders();
+            
+            if (sectionId === 'products') {
+                updateCategoryDropdown(); 
+                loadInventory();
+            }
+            
+            if (sectionId === 'hero') {
+                loadHeroSliderManager();
+            }
+            
+            if (sectionId === 'sections') {
+                renderAdminSections();
+                renderInventoryTabs();
+            }
+
+            if (sectionId === 'subsections') {
+                renderAdminSubSections();
+                updateSubParentDropdown();
+            }
+
+            if (sectionId === 'settings') {
+                const savedLink = localStorage.getItem('messengerLink');
+                if (savedLink) document.getElementById('messenger-url').value = savedLink;
+                loadCategorySettings();
+            }
+        }
+
+        // Helper function to get default sub-categories map with images
+        function getDefaultSubCategoriesMap() {
+            return {
+                'home': [
+                    {id:'lighting', name:'Lighting', image: 'image/monitor.jpg'},
+                    {id:'fans', name:'Fans', image: 'image/headphone.webp'},
+                    {id:'homedecor', name:'Home Decor', image: 'image/laptop.jpg'},
+                    {id:'kitchen', name:'Kitchen', image: 'image/bag.jpg'},
+                    {id:'bedding', name:'Bedding', image: 'image/shirt.jpg'},
+                    {id:'storage', name:'Storage', image: 'image/shoe.jpg'}
+                ],
+                'gadget': [
+                    {id:'watch', name:'Smart Watch', image: 'image/w1.webp'},
+                    {id:'headphone', name:'Headphones', image: 'image/headphone.webp'},
+                    {id:'gaming', name:'Gaming Pad', image: 'image/w1.webp'},
+                    {id:'mouse', name:'Mouse', image: 'image/mouse.jpg'},
+                    {id:'keyboard', name:'Keyboard', image: 'image/laptop.jpg'},
+                    {id:'powerbank', name:'Power Bank', image: 'image/camera.jpg'}
+                ],
+                'electronics': [
+                    {id:'laptop', name:'Laptops', image: 'image/laptop.jpg'},
+                    {id:'camera', name:'Cameras', image: 'image/camera.jpg'},
+                    {id:'monitor', name:'Monitors', image: 'image/monitor.jpg'},
+                    {id:'speaker', name:'Speakers', image: 'image/headphone.webp'},
+                    {id:'printer', name:'Printers', image: 'image/laptop.jpg'},
+                    {id:'router', name:'Routers', image: 'image/camera.jpg'},
+                    {id:'lighting', name:'Lighting', image: 'image/monitor.jpg'}
+                ],
+                'fashion': [
+                    {id:'men', name:'Men\'s Wear', image: 'image/shirt.jpg'},
+                    {id:'women', name:'Women\'s Wear', image: 'image/shoe.jpg'},
+                    {id:'shoe', name:'Shoes', image: 'image/shoe.jpg'},
+                    {id:'sunglass', name:'Sunglasses', image: 'image/sun glass.jpg'},
+                    {id:'bag', name:'Travel Bag', image: 'image/bag.jpg'},
+                    {id:'analog', name:'Watches', image: 'image/watch.jpg'},
+                    {id:'kitchen', name:'Kitchen', image: 'image/bag.jpg'},
+                    {id:'storage', name:'Storage', image: 'image/shoe.jpg'}
+                ],
+                'cosmetics': [
+                    {id:'kids', name:'Kids Items', image: 'image/lip.jfif'},
+                    {id:'facewash', name:'Face Wash', image: 'image/download.jfif'},
+                    {id:'shampoo', name:'Shampoo', image: 'image/lux.jfif'},
+                    {id:'makeup', name:'Makeup Kit', image: 'image/founder.jfif'},
+                    {id:'lipstick', name:'Lipsticks', image: 'image/lip.jfif'},
+                    {id:'perfume', name:'Perfumes', image: 'image/lux.jfif'}
+                ],
+                'health': [
+                    {id:'bp', name:'BP Monitor', image: 'image/health3.jpg'},
+                    {id:'oximeter', name:'Oximeter', image: 'image/health1.jpg'},
+                    {id:'firstaid', name:'First Aid', image: 'image/health2.jpg'},
+                    {id:'nebulizer', name:'Nebulizer', image: 'image/health1.jpg'},
+                    {id:'supplement', name:'Supplements', image: 'image/health4.jpg'},
+                    {id:'mask', name:'Masks', image: 'image/health2.jpg'}
+                ]
+            };
+        }
+
+        // ক্যাটাগরি ম্যানেজমেন্ট ফাংশনস
+        function getCategories() {
+            const defaultIds = ['gadget', 'electronics', 'fashion', 'cosmetics', 'health', 'home'];
+            const custom = JSON.parse(localStorage.getItem('customCategories') || '[]');
+            const defaultOverrides = JSON.parse(localStorage.getItem('defaultCategoryOverrides') || '{}');
+
+            const defaults = defaultIds.map(id => {
+                const override = defaultOverrides[id] || {};
+                const defaultNames = {
+                    gadget: 'Gadgets', electronics: 'Electronics', fashion: 'Fashion',
+                    cosmetics: 'Cosmetics', health: 'Health', home: 'Home & Living'
+                };
+                return { id: id, name: override.name || defaultNames[id], image: override.image || null };
+            });
+            return [...defaults, ...custom];
+        }
+
+        function renderAdminSections() {
+            const list = document.getElementById('admin-sections-list');
+            const categories = getCategories();
+            list.innerHTML = categories.map(cat => {
+                const isDefault = ['gadget', 'electronics', 'fashion', 'cosmetics', 'health', 'home'].includes(cat.id);
+                return `
+                    <tr>
+                        <td><strong>${cat.name}</strong></td>
+                        <td><code>${cat.id}</code></td>
+                        <td>
+                            ${isDefault ? '<small style="color:#7f8c8d">Default Section</small>' : 
+                            `<button class="reject-btn" onclick="deleteCustomSection('${cat.id}')">Delete</button>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function deleteCustomSection(catId) {
+            if (!confirm("Are you sure? Products in this category will still exist but the section heading will be removed.")) return;
+            
+            let custom = JSON.parse(localStorage.getItem('customCategories') || '[]');
+            custom = custom.filter(c => c.id !== catId);
+            localStorage.setItem('customCategories', JSON.stringify(custom));
+            
+            let visibility = JSON.parse(localStorage.getItem('categoryVisibility') || '{}');
+            delete visibility[catId];
+            localStorage.setItem('categoryVisibility', JSON.stringify(visibility));
+
+            renderAdminSections();
+            if (window.updateCategoryDropdown) updateCategoryDropdown();
+            if (window.renderInventoryTabs) renderInventoryTabs();
+            
+            alert("Section deleted!");
+            location.reload(); // Refresh to update all views
+        }
+        window.deleteCustomSection = deleteCustomSection;
+
+        function renderAdminSubSections() {
+            const list = document.getElementById('admin-subsections-list');
+            const allCategories = getCategories(); // Get all parent categories
+            const customSubs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+            const defaultSubsMap = getDefaultSubCategoriesMap(); // Get the map of default sub-categories
+
+            let allSubSectionsHtml = '';
+
+            allCategories.forEach(parentCat => {
+                const parentId = parentCat.id;
+                let targetId = parentId;
+                // Handle aliases for default sub-categories
+                if (parentId === 'cloth' || parentId === 'clothing') targetId = 'fashion';
+                if (parentId === 'beauty') targetId = 'cosmetics';
+                if (parentId === 'medical') targetId = 'health';
+                if (parentId === 'lifestyle') targetId = 'fashion';
+                if (parentId === 'home-living') targetId = 'home';
+
+                const defaultSubsForParent = defaultSubsMap[targetId] || [];
+                const customSubsForParent = customSubs.filter(s => s.parent === parentId);
+
+                // Combine default and custom, ensuring no duplicates by ID
+                const combinedSubs = [...defaultSubsForParent];
+                customSubsForParent.forEach(customSub => {
+                    if (!combinedSubs.some(ds => ds.id === customSub.id)) {
+                        combinedSubs.push(customSub);
+                    }
+                });
+
+                combinedSubs.forEach((sub) => {
+                    const isCustom = customSubs.some(cs => cs.id === sub.id && cs.parent === parentId);
+                    const actualIndexInCustom = customSubs.findIndex(cs => cs.id === sub.id && cs.parent === parentId); // Only for custom subs
+                    const subImage = sub.image || 'image/laptop.jpg'; // Fallback image if none provided
+
+                    allSubSectionsHtml += `
+                        <tr>
+                            <td><span class="status-badge" style="background:#34495e; color:white;">${parentCat.name.toUpperCase()}</span></td>
+                            <td><img src="${subImage}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;"></td>
+                            <td><strong>${sub.name}</strong> ${isCustom ? '' : '<small style="color:#7f8c8d">(Default)</small>'}</td>
+                            <td>
+                                ${isCustom ? `
+                                <label class="switch">
+                                    <input type="checkbox" ${sub.isVisible !== false ? 'checked' : ''} onchange="toggleSubVisibility(${actualIndexInCustom})">
+                                    <span class="slider round"></span>
+                                </label>
+                                ` : '<small style="color:#7f8c8d">N/A</small>'}
+                            </td>
+                            <td>
+                                <button class="confirm-btn" style="padding: 5px 10px; background: #9b59b6;" onclick="goToAddProductToSub('${parentId}', '${sub.id}')" title="Add Product">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                                <button class="confirm-btn" style="padding: 5px 10px; background: #34495e;" onclick="filterInventoryBySub('${parentId}', '${sub.id}')" title="View Products">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                ${isCustom ? `<button class="reject-btn" style="padding: 5px 10px;" onclick="deleteSubSection(${actualIndexInCustom})"><i class="fas fa-trash"></i></button>` : ''}
+                            </td>
+                        </tr>
+                    `;
+                });
+            });
+            list.innerHTML = allSubSectionsHtml;
+        }
+
+        function goToAddProductToSub(parentCat, subCatId) {
+            switchSection('products');
+            updateCategoryDropdown();
+            const catSelect = document.getElementById('new-prod-cat');
+            if (catSelect) {
+                catSelect.value = parentCat;
+                catSelect.onchange(); // Update sub-category list immediately
+                const subSelect = document.getElementById('new-prod-subcat');
+                if (subSelect) subSelect.value = subCatId;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterInventoryBySub(parentCat, subCatId) {
+            switchSection('products');
+            const tabs = document.querySelectorAll('.admin-tab');
+            const targetBtn = Array.from(tabs).find(t => t.getAttribute('onclick') && t.getAttribute('onclick').includes(`'${parentCat}'`));
+            filterInventory(parentCat, targetBtn, subCatId);
+        }
+
+        function updateSubParentDropdown() {
+            const select = document.getElementById('sub-parent-cat');
+            const categories = getCategories();
+            select.innerHTML = categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+        }
+
+        function addCustomSubSection() {
+            const parent = document.getElementById('sub-parent-cat').value;
+            const name = document.getElementById('sub-name-input').value.trim();
+            const imgInput = document.getElementById('sub-img-input');
+
+            if (!name || imgInput.files.length === 0) return alert("Fill all fields");
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                let subs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+                subs.push({ parent, name, image: e.target.result, id: name.toLowerCase().replace(/\s+/g, '-'), isVisible: true });
+                localStorage.setItem('customSubCategories', JSON.stringify(subs));
+                
+                document.getElementById('sub-name-input').value = '';
+                imgInput.value = '';
+                renderAdminSubSections();
+                alert("Sub-section added!");
+            };
+            reader.readAsDataURL(imgInput.files[0]);
+        }
+
+        function toggleSubVisibility(index) {
+            let subs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+            subs[index].isVisible = !subs[index].isVisible;
+            localStorage.setItem('customSubCategories', JSON.stringify(subs));
+            renderAdminSubSections();
+        }
+
+        function deleteSubSection(index) {
+            if (confirm("Delete this sub-section?")) {
+                let subs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+                subs.splice(index, 1);
+                localStorage.setItem('customSubCategories', JSON.stringify(subs));
+                renderAdminSubSections();
+            }
+        }
+
+        // Main Section function modified (removed image)
+        function addCustomSection() {
+            const nameInput = document.getElementById('new-section-input');
+            const name = nameInput.value.trim();
+            if (!name) return alert("Enter name");
+            
+            const id = name.toLowerCase().replace(/\s+/g, '-');
+            let custom = JSON.parse(localStorage.getItem('customCategories') || '[]');
+            custom.push({ id, name });
+            localStorage.setItem('customCategories', JSON.stringify(custom));
+            nameInput.value = '';
+            renderAdminSections();
+            updateCategoryDropdown();
+            alert("Section added!");
+        }
+
+        function renderInventoryTabs() {
+            const container = document.getElementById('admin-inventory-tabs');
+            if (!container) return;
+            const categories = getCategories();
+            
+            let html = `<button class="admin-tab ${currentInventoryCat === 'all' ? 'active' : ''}" onclick="filterInventory('all', this)">All Products</button>`;
+            categories.forEach(cat => {
+                html += `<button class="admin-tab ${currentInventoryCat === cat.id ? 'active' : ''}" onclick="filterInventory('${cat.id}', this)">${cat.name}</button>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function updateCategoryDropdown() {
+            const select = document.getElementById('new-prod-cat');
+            const subSelect = document.getElementById('new-prod-subcat');
+            if (!select || !subSelect) return;
+            
+            const categories = getCategories();
+            const currentParentVal = select.value;
+            
+            // সবকটি মেইন সেকশন (Gadget, Electronics, Fashion, etc.) ড্রপডাউনে যোগ করা
+            select.innerHTML = categories.map(cat => 
+                `<option value="${cat.id}">${cat.name}</option>`
+            ).join('');
+            
+            // যদি আগে থেকেই কোনো ক্যাটাগরি সিলেক্ট করা থাকে তবে সেটি ধরে রাখা
+            if (currentParentVal && categories.some(c => c.id === currentParentVal)) {
+                select.value = currentParentVal;
+            }
+
+            const refreshSubs = () => {
+                const parentId = select.value;
+                const defaultSubsMap = getDefaultSubCategoriesMap();
+
+                // বিভিন্ন নামের এলিয়াস হ্যান্ডেল করা (যেমন: Fashion কে Cloth বলা হলে)
+                let targetId = parentId;
+                if (parentId === 'cloth' || parentId === 'clothing') targetId = 'fashion';
+                if (parentId === 'beauty') targetId = 'cosmetics';
+                if (parentId === 'medical') targetId = 'health';
+                if (parentId === 'lifestyle') targetId = 'fashion';
+                if (parentId === 'home-living') targetId = 'home';
+
+                const defaults = defaultSubsMap[targetId] || [];
+                const customSubs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+                const customFiltered = customSubs.filter(s => s.parent === parentId || s.parent === targetId);
+                
+                const allSubs = [...defaults, ...customFiltered];
+                
+                subSelect.innerHTML = '<option value="">No Sub-Category (Main Gallery Only)</option>' + 
+                    allSubs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+            };
+
+            select.onchange = refreshSubs;
+            refreshSubs(); 
+        }
+
+        // ইনিশিয়াল লোড
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCategoryDropdown();
+            renderInventoryTabs();
+        });
+
+        let currentInventoryCat = 'all';
+        let currentInventorySubCat = null;
+
+        function filterInventory(cat, btn, subCat = null) {
+            currentInventoryCat = cat;
+            currentInventorySubCat = subCat;
+            if (btn && btn.parentElement) btn.parentElement.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            
+            // Update filter label
+            const label = document.getElementById('inventory-filter-label');
+            if (label) {
+                const categories = getCategories();
+                const catObj = categories.find(c => c.id === cat);
+                const catName = cat === 'all' ? 'All Products' : (catObj ? catObj.name : cat);
+                
+                if (subCat) {
+                    const subs = JSON.parse(localStorage.getItem('customSubCategories') || '[]');
+                    const subObj = subs.find(s => s.id === subCat);
+                    const subName = subObj ? subObj.name : subCat;
+                    label.innerHTML = `Showing <strong>${catName} > ${subName}</strong>`;
+                } else {
+                    label.innerHTML = `Showing <strong>${catName}</strong>`;
+                }
+            }
+            
+            loadInventory();
+        }
+
+        function scrollToAddFormWithFilters() {
+            if (currentInventoryCat !== 'all') {
+                document.getElementById('new-prod-cat').value = currentInventoryCat;
+                updateCategoryDropdown();
+                if (currentInventorySubCat) {
+                    setTimeout(() => {
+                        document.getElementById('new-prod-subcat').value = currentInventorySubCat;
+                    }, 100);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let editingProductId = null;
+
+        function handleLogout() {
+            if(confirm("Are you sure you want to logout?")) {
+                sessionStorage.removeItem('adminAuthenticated');
+                window.location.href = "index.html";
+            }
+        }
+
+        function resetProductForm() {
+            editingProductId = null;
+            document.getElementById('new-prod-name').value = '';
+            document.getElementById('new-prod-price').value = '';
+            document.getElementById('new-prod-img').value = '';
+            document.getElementById('new-prod-cat').value = 'gadget';
+            document.getElementById('new-prod-stock').checked = false;
+            
+            const saveBtn = document.getElementById('prod-save-btn');
+            saveBtn.innerText = "Add Product";
+            saveBtn.style.background = "#27ae60";
+            document.getElementById('prod-cancel-btn').style.display = 'none';
+        }
+
+        function startEditProduct(id) {
+            let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+            const product = customProducts.find(p => p.id === id);
+            
+            if (product) {
+                editingProductId = id;
+                document.getElementById('new-prod-name').value = product.name;
+                document.getElementById('new-prod-price').value = product.price;
+                document.getElementById('new-prod-cat').value = product.category;
+                document.getElementById('new-prod-stock').checked = product.isOutOfStock || false;
+                
+                const saveBtn = document.getElementById('prod-save-btn');
+                saveBtn.innerText = "Update Product";
+                saveBtn.style.background = "#f39c12"; // Orange for edit mode
+                document.getElementById('prod-cancel-btn').style.display = 'inline-block';
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('new-prod-name').value;
+            const price = document.getElementById('new-prod-price').value;
+            const imgInput = document.getElementById('new-prod-img');
+            const cat = document.getElementById('new-prod-cat').value;
+            const subcat = document.getElementById('new-prod-subcat').value;
+            const isOutOfStock = document.getElementById('new-prod-stock').checked;
+
+            if (!verifyAdminAction()) return;
+
+            if (!name || !price) {
+                alert("দয়া করে পণ্যের সব তথ্য পূরণ করুন!");
+                return;
+            }
+
+            let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+
+            const saveLogic = (imageData) => {
+                if (editingProductId) {
+                    // এডিট মোড: বিদ্যমান পণ্য আপডেট করা
+                    const index = customProducts.findIndex(p => p.id === editingProductId);
+                    if (index !== -1) {
+                        customProducts[index].name = name;
+                        customProducts[index].price = parseFloat(price);
+                        customProducts[index].category = cat;
+                        if (subcat) customProducts[index].subCategory = subcat;
+                        customProducts[index].isOutOfStock = isOutOfStock;
+                        if (imageData) customProducts[index].image = imageData;
+                    }
+                } else {
+                    // নতুন মোড: নতুন পণ্য যোগ করা
+                    if (!imageData) { alert("ছবি সিলেক্ট করুন!"); return; }
+                    customProducts.push({
+                        id: Date.now(),
+                        name: name,
+                        price: parseFloat(price),
+                        image: imageData,
+                        category: cat,
+                        subCategory: subcat || null,
+                        isOutOfStock: isOutOfStock
+                    });
+                }
+
+                localStorage.setItem('customProducts', JSON.stringify(customProducts));
+                alert(editingProductId ? "পণ্য আপডেট করা হয়েছে!" : "নতুন পণ্য যোগ করা হয়েছে!");
+                location.reload();
+            };
+
+            if (imgInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = (e) => saveLogic(e.target.result);
+                reader.readAsDataURL(imgInput.files[0]);
+            } else {
+                saveLogic(null); // ছবি পরিবর্তন না করলে পুরনো ছবি থাকবে
+            }
+        }
+
+        function loadOrders() {
+            const orderList = document.getElementById('order-list');
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            
+            orderList.innerHTML = '';
+            let totalRevenue = 0;
+            let totalOrdersCount = 0;
+            let pendingOrdersCount = 0;
+            let confirmedOrdersCount = 0;
+            let totalItemsCount = 0;
+
+            if (orders.length === 0) {
+                orderList.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 40px; color: #7f8c8d;">No orders found yet.</td></tr>';
+                document.getElementById('total-orders-count').innerText = '0';
+                document.getElementById('pending-orders-count').innerText = '0';
+                document.getElementById('confirmed-orders-count').innerText = '0';
+                document.getElementById('total-revenue-amount').innerText = '0';
+                return;
+            }
+
+            // লেটেস্ট অর্ডারগুলো উপরে দেখাবে
+            orders.slice().reverse().forEach((order, index) => {
+                const itemsSummary = order.items.map(i => `
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:5px;">
+                        <img src="${i.image}" style="width:30px; height:30px; object-fit:cover; border-radius:3px;">
+                        <span>${i.name} (x${i.quantity})</span>
+                    </div>
+                `).join('');
+
+                totalOrdersCount++;
+                const status = (order.status || '').toLowerCase();
+                if (status === 'pending') {
+                    pendingOrdersCount++;
+                } else if (status === 'confirmed') {
+                    confirmedOrdersCount++;
+                    // নিশ্চিত করা হচ্ছে যে টাকাটি শুধুমাত্র সংখ্যা হিসেবে যোগ হচ্ছে
+                    let amount = Number(String(order.total || 0).replace(/[^\d.]/g, '')) || 0;
+                    totalRevenue += amount;
+                }
+                if(order.items) order.items.forEach(item => totalItemsCount += item.quantity);
+
+                const actualIndex = orders.length - 1 - index;
+
+                orderList.innerHTML += `
+                    <tr>
+                        <td>${order.date}<br><span class="status-badge ${order.status === 'Confirmed' ? 'status-confirmed' : 'status-pending'}">${order.status}</span></td>
+                        <td>
+                            <strong>${order.name}</strong><br>
+                            📞 ${order.mobile}<br>
+                            📍 ${order.address}, ${order.ps}, ${order.district}, ${order.division}<br>
+                            <small style="color: #7f8c8d;">Note: ${order.message || 'N/A'}</small>
+                        </td>
+                        <td>${itemsSummary}</td>
+                        <td style="font-weight: bold; color: #27ae60;">${order.total} BDT</td>
+                        <td>
+                            ${order.status === 'Pending' ? `<button class="confirm-btn" onclick="confirmOrder(${actualIndex})">Confirm</button>` : ''}
+                            <button class="reject-btn" onclick="rejectOrder(${actualIndex})">Reject</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('total-orders-count').innerText = totalOrdersCount;
+            document.getElementById('pending-orders-count').innerText = pendingOrdersCount;
+            document.getElementById('confirmed-orders-count').innerText = confirmedOrdersCount;
+            
+            // যদি total-items-count আইডিটি এইচটিএমএল-এ থাকে তবে আপডেট হবে
+            const itemsCountEl = document.getElementById('total-items-count');
+            if (itemsCountEl) itemsCountEl.innerText = totalItemsCount;
+
+            document.getElementById('total-revenue-amount').innerText = totalRevenue.toFixed(2); // Display with 2 decimal places
+        }
+
+        function loadInventory() {
+            const invList = document.getElementById('inventory-list');
+            const systemProducts = (typeof defaultProductsData !== 'undefined' ? defaultProductsData : []).map(p => ({...p, isSystem: true}));
+            const customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+            let allInventory = [...systemProducts, ...customProducts];
+
+            // ক্যাটাগরি অনুযায়ী ফিল্টার করা
+            if (currentInventoryCat !== 'all') {
+                allInventory = allInventory.filter(p => p.category === currentInventoryCat);
+                if (currentInventorySubCat) {
+                    allInventory = allInventory.filter(p => p.subCategory === currentInventorySubCat);
+                }
+            }
+
+            invList.innerHTML = allInventory.map((p) => `
+                <tr>
+                    <td><img src="${p.image}" class="admin-prod-img"></td>
+                    <td>${p.name}</td>
+                    <td><span class="status-badge" style="background:#34495e; color:white;">${(p.category || 'N/A').toUpperCase()}</span></td>
+                    <td><span class="status-badge" style="background:#7f8c8d; color:white;">${(p.subCategory || '-').toUpperCase()}</span></td>
+                    <td>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" ${p.isOutOfStock ? 'checked' : ''} 
+                                   ${!p.isSystem ? `onchange="toggleStockStatus(${p.id})"` : 'disabled'}
+                                   style="width: auto; margin: 0; cursor: pointer;">
+                            <span class="status-badge ${p.isOutOfStock ? 'status-pending' : 'status-confirmed'}" style="margin: 0;">
+                                ${p.isOutOfStock ? 'Out of Stock' : 'In Stock'}
+                            </span>
+                        </label>
+                    </td>
+                    <td>
+                        ${!p.isSystem ? `
+                            <button class="confirm-btn" style="background:#3498db" onclick="startEditProduct(${p.id})">Edit</button>
+                            <button class="reject-btn" onclick="removeProduct(${p.id})">Delete</button>
+                        ` : '<small style="color:#7f8c8d">System Product</small>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleStockStatus(id) {
+            let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+            const index = customProducts.findIndex(p => p.id === id);
+            if (index !== -1) {
+                customProducts[index].isOutOfStock = !customProducts[index].isOutOfStock;
+                localStorage.setItem('customProducts', JSON.stringify(customProducts));
+                loadInventory();
+            }
+        }
+
+        function removeProduct(productId) {
+            if (confirm("আপনি কি নিশ্চিতভাবে এই পণ্যটি মুছে ফেলতে চান?")) {
+                if (!verifyAdminAction()) return;
+                
+                let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+                customProducts = customProducts.filter(p => p.id !== productId);
+                localStorage.setItem('customProducts', JSON.stringify(customProducts));
+                loadInventory();
+            }
+        }
+
+        function changePassword() {
+            if (!verifyAdminAction()) return;
+            
+            const newPass = document.getElementById('new-pass').value;
+            if (newPass.length < 4) {
+                alert("Password must be at least 4 characters.");
+                return;
+            }
+            localStorage.setItem('adminPassword', newPass);
+            alert("Password updated successfully!");
+            document.getElementById('new-pass').value = '';
+        }
+
+        function saveMessengerLink() {
+            if (!verifyAdminAction()) return;
+            
+            const url = document.getElementById('messenger-url').value;
+            if (!url.startsWith('http')) {
+                alert("Please enter a valid URL (starting with http:// or https://)");
+                return;
+            }
+            localStorage.setItem('messengerLink', url);
+            alert("Messenger link updated successfully!");
+        }
+
+        function loadCategorySettings() {
+            const container = document.getElementById('category-visibility-controls');
+            const visibility = JSON.parse(localStorage.getItem('categoryVisibility') || '{}');
+            const categories = getCategories(); // মেইন এবং কাস্টম সব ক্যাটাগরি লোড হবে
+            
+            container.innerHTML = categories.map(cat => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee;">
+                    <span style="text-transform: capitalize; font-weight: bold; color: #2c3e50;">${cat.name}</span>
+                    <label class="switch">
+                        <input type="checkbox" id="visibility-${cat.id}" ${visibility[cat.id] !== false ? 'checked' : ''} onchange="updateCatVisibility('${cat.id}')">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function updateCatVisibility(cat) {
+            if (!verifyAdminAction()) return;
+            
+            let visibility = JSON.parse(localStorage.getItem('categoryVisibility') || '{}');
+            visibility[cat] = document.getElementById(`visibility-${cat}`).checked;
+            localStorage.setItem('categoryVisibility', JSON.stringify(visibility));
+            // No need to alert, the toggle reflects the state
+        }
+
+        function confirmOrder(actualIndex) {
+            if (confirm("Are you sure you want to confirm this order?")) {
+                if (!verifyAdminAction()) return;
+                
+                let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                orders[actualIndex].status = 'Confirmed';
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert("Order Confirmed Successfully!");
+                loadOrders();
+            }
+        }
+
+        function rejectOrder(actualIndex) {
+            if (confirm("Are you sure you want to reject and delete this order?")) {
+                if (!verifyAdminAction()) return;
+                
+                let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                orders.splice(actualIndex, 1);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                loadOrders();
+            }
+        }
+
+        function loadHeroSliderManager() {
+            const grid = document.getElementById('hero-images-grid');
+            if (!grid) return;
+            const storedImages = JSON.parse(localStorage.getItem('heroSliderImages') || '[]');
+            
+            grid.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const imgSrc = storedImages[i];
+                grid.innerHTML += `
+                    <div class="hero-slot" style="border: 2px dashed #ddd; padding: 15px; border-radius: 12px; text-align: center; background: #fff;">
+                        <div style="height: 120px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; border-radius: 8px; overflow: hidden; border: 1px solid #eee;">
+                            ${imgSrc ? `<img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">` : '<i class="fas fa-image" style="font-size: 2.5rem; color: #dee2e6;"></i>'}
+                        </div>
+                        <input type="file" id="hero-input-${i}" accept="image/*" style="display: none;" onchange="uploadHeroImage(${i})">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <button class="confirm-btn" style="width: 100%; margin: 0; background: #3498db;" onclick="document.getElementById('hero-input-${i}').click()">
+                                <i class="fas fa-upload"></i> ${imgSrc ? 'Change' : 'Upload'}
+                            </button>
+                            ${imgSrc ? `<button class="reject-btn" style="width: 100%; margin: 0;" onclick="deleteHeroImage(${i})"><i class="fas fa-trash"></i> Remove</button>` : '<div style="height: 35px;"></div>'}
+                        </div>
+                        <div style="margin-top: 8px; font-size: 11px; font-weight: bold; color: #bdc3c7;">SLOT ${i+1}</div>
+                    </div>
+                `;
+            }
+        }
+
+        function uploadHeroImage(index) {
+            const file = document.getElementById(`hero-input-${index}`).files[0];
+            if (!file) return;
+
+            if (!verifyAdminAction()) return;
+
+            // ১ মেগাবাইটের বেশি বড় ছবি হলে ওয়ার্নিং দিবে (LocalStorage লিমিটের কারণে)
+            if (file.size > 1024 * 1024) {
+                alert("Image size is too large! Please upload a photo smaller than 1MB for better performance.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    let storedImages = JSON.parse(localStorage.getItem('heroSliderImages') || '[]');
+                    if (!Array.isArray(storedImages)) storedImages = [];
+                    
+                    storedImages[index] = e.target.result;
+                    localStorage.setItem('heroSliderImages', JSON.stringify(storedImages));
+                    loadHeroSliderManager();
+                    alert("Image uploaded successfully to Slot " + (index + 1));
+                } catch (error) {
+                    console.error("Storage error:", error);
+                    alert("Storage is full! Please delete some other images before adding new ones.");
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteHeroImage(index) {
+            if (confirm("Remove this image?")) {
+                if (!verifyAdminAction()) return;
+                
+                let storedImages = JSON.parse(localStorage.getItem('heroSliderImages') || '[]');
+                storedImages[index] = null;
+                localStorage.setItem('heroSliderImages', JSON.stringify(storedImages));
+                loadHeroSliderManager();
+            }
+        }
+
+        loadOrders();
+        loadInventory();
+    </script>
+</body>
+</html>

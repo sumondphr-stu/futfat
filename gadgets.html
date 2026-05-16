@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Collection | FutFat.com</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h1>FutFat.com</h1>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html#gadget-sec">Gadgets</a></li>
+                <li><a href="index.html#electronics-sec">Electronics</a></li>
+                <li><a href="index.html#fashion-sec">Fashion</a></li>
+                <li><a href="index.html#fashion-sec">Lifestyle</a></li>
+                <li><a href="index.html#cosmetics-sec">Cosmetics</a></li>
+                <li><a href="index.html#health-sec">Health</a></li>
+
+                <li class="nav-utility" onclick="toggleCart()">
+                    <a href="javascript:void(0)" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 style="text-align: center; margin: 40px 0;">All Gadgets</h2>
+        
+        <!-- Gallery Search Area -->
+        <div class="search-container" style="margin: 0 auto 40px; max-width: 600px;">
+            <input type="text" id="gallery-search-input" placeholder="Search in this gallery..." onkeypress="handleEnterKey(event, 'gallery')">
+            <button type="button" onclick="executeSearch('gallery')">Search</button>
+        </div>
+
+        <div class="product-container" id="gadget-list">
+            <!-- Products will be dynamically loaded here by script.js -->
+        </div>
+    </main>
+
+    <!-- Checkout Form Modal -->
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Order</h3>
+                <button onclick="closeCheckoutForm()" class="close-modal">&times;</button>
+            </div>
+            <form id="order-form" onsubmit="handleCheckout(event)">
+                <div class="form-group">
+                    <label for="cust-name">Full Name</label>
+                    <input type="text" id="cust-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="cust-mobile">Mobile Number</label>
+                    <input type="tel" id="cust-mobile" placeholder="01XXXXXXXXX" maxlength="11" required>
+                </div>
+                <div class="form-group">
+                    <label for="cust-address">Full Address</label>
+                    <textarea id="cust-address" placeholder="House No., Road, Area" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cust-ps">Police Station</label>
+                        <input type="text" id="cust-ps" placeholder="Enter PS" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cust-district">District</label>
+                        <select id="cust-district" required onchange="calculateShipping()">
+                            <option value="">Select District</option>
+                            <option value="Dhaka">Dhaka</option>
+                            <option value="Bagerhat">Bagerhat</option>
+                            <!-- ... (অন্যান্য ডিস্ট্রিক্টগুলো ইনডেক্স পেজ থেকে কপি করা হবে) ... -->
+                            <option value="Rajshahi">Rajshahi</option>
+                            <option value="Sylhet">Sylhet</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cust-division">Division</label>
+                    <select id="cust-division" required>
+                        <option value="">Select Division</option>
+                        <option value="Barishal">Barishal</option>
+                        <option value="Chattogram">Chattogram</option>
+                        <option value="Dhaka">Dhaka</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Mymensingh">Mymensingh</option>
+                        <option value="Rajshahi">Rajshahi</option>
+                        <option value="Rangpur">Rangpur</option>
+                        <option value="Sylhet">Sylhet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="cust-message" placeholder="Any special instructions?" rows="3"></textarea>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-item"><span>Subtotal:</span><span><span id="checkout-subtotal">0</span> BDT</span></div>
+                    <div class="summary-item"><span>Shipping:</span><span><span id="checkout-shipping">0</span> BDT</span></div>
+                    <div class="summary-total"><span>Total:</span><span><span id="checkout-final-total">0</span> BDT</span></div>
+                </div>
+                <button type="submit" class="submit-order-btn">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items-body"></div>
+        <div class="cart-footer">
+            <div class="total-price">Total: <span id="cart-total">0</span> BDT</div>
+            <button class="checkout-btn" onclick="showCheckoutForm()">Confirm Order</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
